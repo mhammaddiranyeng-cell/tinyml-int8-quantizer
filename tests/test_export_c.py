@@ -16,12 +16,12 @@ int main(void) {
         int i;
         if (mode == 'q') {
             int8_t in[TINYQ_N_INPUTS], out[TINYQ_N_OUTPUTS];
-            for (i = 0; i < TINYQ_N_INPUTS; ++i) { int v; scanf("%d", &v); in[i] = (int8_t)v; }
+            for (i = 0; i < TINYQ_N_INPUTS; ++i) { int v; if (scanf("%d", &v) != 1) return 1; in[i] = (int8_t)v; }
             tinyq_infer_int8(in, out);
             for (i = 0; i < TINYQ_N_OUTPUTS; ++i) printf("%d ", out[i]);
         } else {
             float f[TINYQ_N_INPUTS];
-            for (i = 0; i < TINYQ_N_INPUTS; ++i) scanf("%f", &f[i]);
+            for (i = 0; i < TINYQ_N_INPUTS; ++i) if (scanf("%f", &f[i]) != 1) return 1;
             printf("%d", tinyq_predict(f));
         }
         printf("\n");
